@@ -23,7 +23,11 @@ import { headerNavigation } from "@/data/navigation";
             headerNavigation.map(({ label, href, kind }) => (
               <li>
                 {kind === "button" ? (
-                  <Button as="a" variant="primary" href={href}>
+                  <Button
+                    as="a"
+                    variant={href === "/apply" ? "accent" : "primary"}
+                    href={href}
+                  >
                     {label}
                   </Button>
                 ) : (
