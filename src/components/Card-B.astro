@@ -40,14 +40,26 @@ const { title, description, href, cta = "Learn More" } = Astro.props;
     text-decoration: none;
     background: var(--clr-off-white);
 
-    transition:
-      transform 150ms ease,
-      box-shadow 150ms ease;
+    transition: box-shadow 150ms ease;
+
+    &:hover {
+      box-shadow: 0 var(--spacing-2xs) var(--spacing-lg) -6px #4e1b1926;
+
+      .icon,
+      .cta {
+        color: var(--clr-red-500);
+      }
+    }
 
     &:focus-visible {
       outline: 2px solid var(--clr-red-500);
       outline-offset: 2px;
     }
+  }
+
+  .icon,
+  .cta {
+    transition: color 150ms ease;
   }
 
   .icon {
